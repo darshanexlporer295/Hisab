@@ -1,0 +1,6 @@
+{
+  "name": "Hisab",
+  "description": "Shared expense and bill-splitting ledger for flatmates and friends with exact Indian Rupee paise accounting and simplified settlements.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #F6F4EE;
+  --color-canvas-soft: #EFECE4;
+  --color-ink: #0F172A;
+  --color-ink-secondary: #334155;
+  --color-ink-muted: #64748B;
+
+  --color-emerald-owed: #047857;
+  --color-emerald-soft: #ECFDF5;
+  --color-coral-owing: #B84438;
+  --color-coral-soft: #FEF2F0;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: #F6F4EE;
+    background-image:
+      radial-gradient(ellipse 60% 45% at 12% 8%, rgba(214, 232, 224, 0.52) 0%, rgba(246, 244, 238, 0) 70%),
+      radial-gradient(ellipse 55% 45% at 88% 12%, rgba(244, 228, 217, 0.45) 0%, rgba(246, 244, 238, 0) 70%),
+      radial-gradient(ellipse 70% 50% at 50% 95%, rgba(232, 230, 222, 0.65) 0%, rgba(246, 244, 238, 0) 70%);
+    background-attachment: fixed;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #0F172A;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Subtle frosted glass utilities for warm alabaster surfaces */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 10px 28px -18px rgba(15, 23, 42, 0.14);
+}
+
+.glass-header {
+  background: rgba(246, 244, 238, 0.78);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+}
+
+.glass-sheet {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 24px 64px -20px rgba(15, 23, 42, 0.22),
+    0 2px 6px rgba(15, 23, 42, 0.05);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
